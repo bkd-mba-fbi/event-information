@@ -114,7 +114,7 @@ font-size: calc(0.8rem + 1.55vw)
 Install the dependencies:
 
 ```
-npm install
+npm ci
 ```
 
 Copy [settings.example.js](settings.example.js) to `settings.js` and adjust its contents.

@@ -10,7 +10,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [20]
+        node-version: [24]
 
     steps:
       - name: Checkout 🛎️
@@ -19,11 +19,14 @@ jobs:
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v3
         with:
-          node-version: ${{ matrix.version }}
+          node-version: ${{ matrix.node-version }}
           cache: "npm"
 
       - name: Install dependencies 🔧
-        run: npm install
+        run: npm ci
+
+      - name: Audit dependencies 🔒
+        run: npm audit
 
       - name: Build 🏭
         run: |

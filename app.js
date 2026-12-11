@@ -119,7 +119,7 @@ function checkToken() {
     if (location.href.indexOf('?access_token') > 0) {
       location.replace(location.href.split('?')[0]);      
     } else {
-      setLocation = removeParam();
+      const setLocation = removeParam();
       location = setLocation.substring(0, setLocation.indexOf('&access_token'));
     }
 
@@ -239,7 +239,7 @@ function getRoomReservation() {
       });
 
       data.forEach(element => {
-        displayColor = color === null ? element.DisplayColor : '#' + color;
+        const displayColor = color === null ? element.DisplayColor : '#' + color;
         var roomsFiltered = rooms.filter(r => r.Id === element.ResourceId);
         if (roomsFiltered.length > 0 && displayColor === element.DisplayColor) {
 
