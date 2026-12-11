@@ -84,11 +84,7 @@ font-size: calc(0.8rem + 1.55vw)
 ## Release
 
 1. Do a pull request from main to production.
-2. Title semantic version number (E.g. 1.1.0)
-3. Commit message only version number
-4. New release created by action
-5. if action finished generate auto relasee notes an save
-<img width="239" alt="image" src="https://github.com/bkd-mba-fbi/event-information/assets/41326409/e47331ce-3065-498b-b1b6-f841d86b8500">
+2. The production workflow creates the GitHub tag and release name as `YYYY-MM-COMMIT_SHORT_SHA`, based on the commit month and short commit hash, and generates release notes using GitHub's automatic previous-tag selection.
 
 ## Action on main branch
 
@@ -103,7 +99,7 @@ font-size: calc(0.8rem + 1.55vw)
 2. change settings propertys for production
 3. create zip file
 4. Deploy app ti gh_pages/dist folder 
-5. Create Release with tag COMMIT_SHORT_SHA 
+5. Create Release with tag and name in the format `YYYY-MM-COMMIT_SHORT_SHA` and automatically generated release notes
 6. Upload zip file to Release
 7. Netlify deploy to https://event-information.netlify.app/
 
