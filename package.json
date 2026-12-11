@@ -19,6 +19,6 @@
   "license": "MIT",
   "dependencies": {
     "dompurify": "^3.2.0",
-    "minify": "^11.0.1"
+    "minify": "^15.3.1"
   }
 }
