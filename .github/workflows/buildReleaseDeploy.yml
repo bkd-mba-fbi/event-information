@@ -53,7 +53,19 @@ jobs:
         id: vars
         run: |
             calculatedSha=$(git rev-parse --short ${{ github.sha }})
+            releaseMonth=$(git show -s --format=%cd --date=format:%Y-%m ${{ github.sha }})
+            releaseName="${releaseMonth}-${calculatedSha}"
             echo "COMMIT_SHORT_SHA=$calculatedSha" >> $GITHUB_ENV
+            echo "RELEASE_NAME=$releaseName" >> $GITHUB_ENV
+
+      - name: Generate release notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/releases/generate-notes" \
+            -f tag_name="$RELEASE_NAME" \
+            -f target_commitish="$GITHUB_SHA" \
+            --jq .body > "${RUNNER_TEMP}/release-notes.md"
 
         ## Create Release
       - name: Create Release  
@@ -62,8 +74,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # This token is provided by Actions, you do not need to create your own token
         with:
-          tag_name: ${{ github.event.head_commit.message }}
-          release_name: V${{ github.event.head_commit.message }}
+          tag_name: ${{ env.RELEASE_NAME }}
+          release_name: ${{ env.RELEASE_NAME }}
+          commitish: ${{ github.sha }}
+          body_path: ${{ runner.temp }}/release-notes.md
           draft: false
           prerelease: false
 
